@@ -1,0 +1,71 @@
+{
+  "reference": [
+    {
+      "label": "A",
+      "acquisition": "site1",
+      "vector": [
+        0,
+        0
+      ]
+    },
+    {
+      "label": "A",
+      "acquisition": "site1",
+      "vector": [
+        1,
+        0
+      ]
+    },
+    {
+      "label": "A",
+      "acquisition": "site1",
+      "vector": [
+        2,
+        0
+      ]
+    },
+    {
+      "label": "A",
+      "acquisition": "site1",
+      "vector": [
+        3,
+        0
+      ]
+    }
+  ],
+  "current": [
+    {
+      "label": "A",
+      "acquisition": "site1",
+      "vector": [
+        4,
+        0
+      ]
+    },
+    {
+      "label": "A",
+      "acquisition": "site1",
+      "vector": [
+        5,
+        0
+      ]
+    },
+    {
+      "label": "A",
+      "acquisition": "site1",
+      "vector": [
+        6,
+        0
+      ]
+    },
+    {
+      "label": "A",
+      "acquisition": "site1",
+      "vector": [
+        7,
+        0
+      ]
+    }
+  ],
+  "max_ks": 0.5
+}

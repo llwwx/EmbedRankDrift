@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "ok": true,
+  "summary": {
+    "strata": 1,
+    "flagged_strata": 0,
+    "dimension": 2
+  },
+  "details": {
+    "strata": [
+      {
+        "label": "A",
+        "acquisition": "site1",
+        "reference_n": 4,
+        "current_n": 4,
+        "pass": true,
+        "max_ks": 0,
+        "mean_ks": 0.0,
+        "coordinate_ks": [
+          0,
+          0
+        ]
+      }
+    ]
+  }
+}
