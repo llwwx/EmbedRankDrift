@@ -1,16 +1,16 @@
 <div align="center">
 
-<img src="assets/banner.zh-CN.svg" alt="EmbedRankDrift · 按类与采集条件分层的嵌入特征经验分布 KS 距离" width="100%">
+<img src="assets/banner.zh-CN.svg" alt="EmbedRankDrift · 分层内秩分布不变而类别占比反转" width="100%">
 
-**按类与采集条件分层的嵌入特征经验分布 KS 距离**
-
-<img src="assets/badges.zh-CN.svg" alt="Python 3.11+，零运行依赖，版本 0.1.0，Ruff 0.17.8，0BSD" height="22">
+**把标签与采集来源的占比变化，同组内嵌入特征各维度的分布漂移区分开。**
 
 [English](README.md) · **简体中文** · [持续集成](https://github.com/llwwx/EmbedRankDrift/actions/workflows/ci.yml)
 
 [快速开始](#快速开始) · [集成示例](#集成示例) · [输入与输出](#输入与输出) · [命令行参考](#命令行参考) · [开发验证](#开发验证)
 
 </div>
+
+两个批次即使分层检查全部通过，其样本组成也可能不同。把偏移归因于特征变化前，可先查看构成检验。
 
 ## 一分钟上手 · 特征没变，类别比例变了
 
@@ -36,13 +36,17 @@ python embedrankdrift.py examples/mixture_shift.json --json
 
 可选门槛取 [0,1] 内的值，含边界。总变差为各分层占比变化绝对值之和的一半。`share_change` 按当前占比减参考占比计算。每个类别与采集来源组合都参与统计，包括只在一侧出现的组合。原有样本量和 KS 检查独立保留。该统计量描述样本构成，不能据此推断变化原因。
 
+<img src="assets/demo.zh-CN.svg" alt="mixture_shift.json 的终端结果及退出码 1" width="100%">
+
 ## 为什么用 EmbedRankDrift
 
 - 站点构成变化。
 - 同一类别的某个特征发生偏移。
 - 小分组缺乏比较样本。
 
-<img src="assets/concept.zh-CN.svg" alt="通过与复核样例的字段对照 · flagged_strata" width="100%">
+<img src="assets/concept.zh-CN.svg" alt="分层内秩分布不变而类别占比反转" width="100%">
+
+两组占比分别变化 −1/3 和 +1/3。变化量绝对值之和的一半为 **1/3**，超过 0.2 的构成上限。两组内的 KS 统计量均为零。
 
 ## 快速开始
 
@@ -59,8 +63,6 @@ embedrankdrift examples/clean.json --json
 ```bash
 embedrankdrift examples/flagged.json
 ```
-
-<img src="assets/demo.zh-CN.svg" alt="EmbedRankDrift 两组示例的终端输出及退出码 0 和 1" width="100%">
 
 ## 工作原理
 
@@ -154,6 +156,8 @@ embedrankdrift [-h] [--version] [--json] input
 统计量说明见 [SciPy 双样本 KS 检验](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.ks_2samp.html)。EmbedRankDrift 用该距离描述各分层内的特征漂移，不报告 p 值。
 
 ## 开发验证
+
+<img src="assets/badges.zh-CN.svg" alt="Python 3.11+，零运行依赖，版本 0.1.0，Ruff 0.17.8，0BSD" height="22">
 
 仓库的[工作流](.github/workflows/ci.yml)覆盖 Linux、Windows、macOS 和 Python 3.11、3.12。可在干净的环境中从仓库根目录用 Bash 复核。
 

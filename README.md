@@ -1,16 +1,16 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="EmbedRankDrift · Separate feature distribution change from class-mixture shift." width="100%">
+<img src="assets/banner.svg" alt="EmbedRankDrift · Within-group ranks remain fixed as the label mix reverses" width="100%">
 
-**Separate feature distribution change from class-mixture shift.**
-
-<img src="assets/badges.svg" alt="Python 3.11+, no dependencies, v0.1.0, Ruff 0.17.8, 0BSD" height="22">
+**Separate shifts in label and acquisition proportions from within-group changes in embedding coordinates.**
 
 **English** · [简体中文](README.zh-CN.md) · [Actions](https://github.com/llwwx/EmbedRankDrift/actions/workflows/ci.yml)
 
 [Quick start](#quick-start) · [Integration](#integration) · [Input and output](#input-and-output) · [CLI reference](#cli-reference) · [Development](#development)
 
 </div>
+
+Two batches can pass every within-group check yet represent the population differently. Read the mixture test before treating a shift as a change in the features themselves.
 
 ## One minute · Unchanged features, different class proportions
 
@@ -36,13 +36,17 @@ python embedrankdrift.py examples/mixture_shift.json --json
 
 The optional cap is an inclusive fraction in [0,1]. Total variation equals half the sum of absolute changes in stratum shares. `share_change` is current minus reference. All label/acquisition pairs contribute, including those absent on one side. The existing sample-count and KS gates remain separate. The statistic describes sample proportions and does not establish the cause of a shift.
 
+<img src="assets/demo.svg" alt="mixture_shift.json · EmbedRankDrift terminal output and exit 1" width="100%">
+
 ## Why EmbedRankDrift?
 
 - Site composition changes.
 - One feature moves inside a class.
 - A small stratum lacks comparison data.
 
-<img src="assets/concept.svg" alt="Compare clean and flagged examples · flagged_strata" width="100%">
+<img src="assets/concept.svg" alt="Within-group ranks remain fixed as the label mix reverses" width="100%">
+
+The two share changes are −1/3 and +1/3. Half the sum of their absolute values is **1/3**, above the 0.2 mixture limit. Both within-group KS statistics are zero.
 
 ## Quick start
 
@@ -59,8 +63,6 @@ The next command intentionally exits with code 1. Inspect the report to see why 
 ```bash
 embedrankdrift examples/flagged.json
 ```
-
-<img src="assets/demo.svg" alt="EmbedRankDrift terminal output for both fixtures, exit codes 0 and 1" width="100%">
 
 ## How it works
 
@@ -154,6 +156,8 @@ Align embedding coordinates and use independent samples. A missing or undersized
 See [SciPy’s two-sample KS test](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.ks_2samp.html) for the statistic. EmbedRankDrift uses the distance to describe feature drift within strata and does not report p-values.
 
 ## Development
+
+<img src="assets/badges.svg" alt="Python 3.11+, no dependencies, v0.1.0, Ruff 0.17.8, 0BSD" height="22">
 
 The [workflow](.github/workflows/ci.yml) checks Python 3.11 and 3.12 on Linux, Windows and macOS. In a fresh environment, run these commands from the repository root in Bash.
 
