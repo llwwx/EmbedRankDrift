@@ -12,6 +12,30 @@
 
 </div>
 
+## 一分钟上手 · 特征没变，类别比例变了
+
+同一站点的 A 类样本从 6 条中的 4 条降到 2 条。两个组内的特征分布均未改变，设置 `max_mixture_tv: 0.2` 可以发现抽样构成已变。
+
+在仓库根目录使用 Python 3.11+，无需安装。
+
+```bash
+python embedrankdrift.py examples/mixture_shift.json --json
+```
+
+[完整输入](examples/mixture_shift.json) · [完整报告](examples/mixture_shift.report.json) · 退出码 `1` · `summary`
+
+```json
+{
+  "strata": 2,
+  "flagged_strata": 0,
+  "dimension": 1,
+  "mixture_tv": 0.3333333333333333,
+  "mixture_pass": false
+}
+```
+
+可选门槛取 [0,1] 内的值，含边界。总变差为各分层占比变化绝对值之和的一半。`share_change` 按当前占比减参考占比计算。每个类别与采集来源组合都参与统计，包括只在一侧出现的组合。原有样本量和 KS 检查独立保留。该统计量描述样本构成，不能据此推断变化原因。
+
 ## 为什么用 EmbedRankDrift
 
 - 站点构成变化。

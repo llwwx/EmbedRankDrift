@@ -1,0 +1,92 @@
+{
+  "reference": [
+    {
+      "label": "A",
+      "acquisition": "site1",
+      "vector": [
+        1
+      ]
+    },
+    {
+      "label": "A",
+      "acquisition": "site1",
+      "vector": [
+        1
+      ]
+    },
+    {
+      "label": "A",
+      "acquisition": "site1",
+      "vector": [
+        1
+      ]
+    },
+    {
+      "label": "A",
+      "acquisition": "site1",
+      "vector": [
+        1
+      ]
+    },
+    {
+      "label": "B",
+      "acquisition": "site1",
+      "vector": [
+        0
+      ]
+    },
+    {
+      "label": "B",
+      "acquisition": "site1",
+      "vector": [
+        0
+      ]
+    }
+  ],
+  "current": [
+    {
+      "label": "A",
+      "acquisition": "site1",
+      "vector": [
+        1
+      ]
+    },
+    {
+      "label": "A",
+      "acquisition": "site1",
+      "vector": [
+        1
+      ]
+    },
+    {
+      "label": "B",
+      "acquisition": "site1",
+      "vector": [
+        0
+      ]
+    },
+    {
+      "label": "B",
+      "acquisition": "site1",
+      "vector": [
+        0
+      ]
+    },
+    {
+      "label": "B",
+      "acquisition": "site1",
+      "vector": [
+        0
+      ]
+    },
+    {
+      "label": "B",
+      "acquisition": "site1",
+      "vector": [
+        0
+      ]
+    }
+  ],
+  "max_ks": 0.1,
+  "max_mixture_tv": 0.2
+}

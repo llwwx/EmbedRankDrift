@@ -12,6 +12,30 @@
 
 </div>
 
+## One minute · Unchanged features, different class proportions
+
+At the same site, label A falls from 4 of 6 records to 2 of 6. Both within-label distributions stay fixed. `max_mixture_tv: 0.2` catches the change in sampling composition.
+
+Run from the checkout with Python 3.11+. No install needed.
+
+```bash
+python embedrankdrift.py examples/mixture_shift.json --json
+```
+
+[Input](examples/mixture_shift.json) · [Full report](examples/mixture_shift.report.json) · Exit `1` · `summary`
+
+```json
+{
+  "strata": 2,
+  "flagged_strata": 0,
+  "dimension": 1,
+  "mixture_tv": 0.3333333333333333,
+  "mixture_pass": false
+}
+```
+
+The optional cap is an inclusive fraction in [0,1]. Total variation equals half the sum of absolute changes in stratum shares. `share_change` is current minus reference. All label/acquisition pairs contribute, including those absent on one side. The existing sample-count and KS gates remain separate. The statistic describes sample proportions and does not establish the cause of a shift.
+
 ## Why EmbedRankDrift?
 
 - Site composition changes.

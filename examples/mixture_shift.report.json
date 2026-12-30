@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "ok": false,
+  "summary": {
+    "strata": 2,
+    "flagged_strata": 0,
+    "dimension": 1,
+    "mixture_tv": 0.3333333333333333,
+    "mixture_pass": false
+  },
+  "details": {
+    "strata": [
+      {
+        "label": "A",
+        "acquisition": "site1",
+        "reference_n": 4,
+        "current_n": 2,
+        "pass": true,
+        "max_ks": 0,
+        "mean_ks": 0.0,
+        "coordinate_ks": [
+          0
+        ],
+        "reference_share": 0.6666666666666666,
+        "current_share": 0.3333333333333333,
+        "share_change": -0.3333333333333333
+      },
+      {
+        "label": "B",
+        "acquisition": "site1",
+        "reference_n": 2,
+        "current_n": 4,
+        "pass": true,
+        "max_ks": 0,
+        "mean_ks": 0.0,
+        "coordinate_ks": [
+          0
+        ],
+        "reference_share": 0.3333333333333333,
+        "current_share": 0.6666666666666666,
+        "share_change": 0.3333333333333333
+      }
+    ]
+  }
+}

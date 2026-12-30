@@ -1,4 +1,4 @@
-"""Local-first project analysis and CLI."""
+"""Separate feature distribution change from class-mixture shift."""
 
 from __future__ import annotations
 
@@ -49,6 +49,26 @@ def _constant(value):
 
 PROJECT = "EmbedRankDrift"
 TAGLINE = "Separate feature distribution change from class-mixture shift."
+
+
+def _mixture(strata, reference_n, current_n, limit):
+    """Total variation over the same label/acquisition strata as the KS checks."""
+    cap = num(limit)
+    if not 0 <= cap <= 1:
+        raise ValueError("max_mixture_tv must be in [0,1]")
+    distance = 0
+    common = reference_n * current_n
+    for row in strata:
+        old, new = row["reference_n"], row["current_n"]
+        change = new * reference_n - old * current_n
+        row.update(
+            reference_share=old / reference_n,
+            current_share=new / current_n,
+            share_change=change / common,
+        )
+        distance += abs(change)
+    tv = distance / (2 * common)
+    return {"mixture_tv": tv, "mixture_pass": tv <= cap}
 
 
 def analyze(data, base_dir):
@@ -116,11 +136,17 @@ def analyze(data, base_dir):
             )
         bad += not d["pass"]
         out.append(d)
-    return report(
+    result = report(
         not bad,
         {"strata": len(out), "flagged_strata": bad, "dimension": dimension},
         {"strata": out},
     )
+
+    if "max_mixture_tv" in data:
+        shift = _mixture(out, len(a), len(b), data["max_mixture_tv"])
+        result["summary"].update(shift)
+        result["ok"] = result["ok"] and shift["mixture_pass"]
+    return result
 
 
 def main(argv=None):
@@ -139,7 +165,7 @@ def main(argv=None):
             raise ValueError("input must be JSON object")
         result = analyze(data, ns.input.parent)
         rendered = json.dumps(result, ensure_ascii=True, allow_nan=False, indent=2)
-    except (ValueError, KeyError, TypeError, OverflowError, OSError) as exc:
+    except (ValueError, KeyError, TypeError, OverflowError, OSError, RecursionError) as exc:
         print(f"input error: {exc}", file=sys.stderr)
         return 2
     if ns.json:
