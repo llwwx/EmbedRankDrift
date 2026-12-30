@@ -64,7 +64,7 @@ embedrankdrift examples/flagged.json
 
 ## How it works
 
-Compare class-and-acquisition-stratified exported embedding vectors using per-coordinate empirical Kolmogorov–Smirnov distance. Exact pooled sorted CDFs handle ties together; report maximum and mean coordinate shift per stratum.
+Group rows by `label` and `acquisition`. For each coordinate, advance both empirical CDFs through all tied observations before measuring the absolute gap. Its maximum is the two-sample Kolmogorov–Smirnov (KS) distance. Report the largest and mean coordinate distances per eligible stratum.
 
 ## Integration
 
@@ -111,7 +111,7 @@ embedrankdrift examples/clean.json --json > report.json
 
 ## Input and output
 
-reference/current rows with label, acquisition, vector of finite numbers; max_ks in [0,1], min_count>=2; common dimension, total<=20000 and at most 2 million scalar values.
+Both `reference` and `current` need records with nonempty `label` and `acquisition` strings and nonempty finite numeric `vector` arrays of equal length. Combined limits are 20,000 rows and 2,000,000 scalars. Set `max_ks` in [0, 1] and integer `min_count` from 2 to 20,000 (default 2).
 
 The table describes [clean.json](examples/clean.json) and [flagged.json](examples/flagged.json). Counts in parentheses give collection sizes. A dash marks an omitted field.
 
@@ -147,11 +147,11 @@ Use `--json` for structured output, `--version` for the installed version and `-
 
 ## Scope and limits
 
-Descriptive marginal drift, not p-values or multivariate equality; aligned embedding coordinates and independent samples matter. Missing/undersized strata fail.
+Align embedding coordinates and use independent samples. A missing or undersized stratum on either side fails the check, as does a coordinate distance above `max_ks`. Marginal distances cannot establish equality of the joint distributions.
 
 ## Related API
 
-[SciPy two-sample KS](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.ks_2samp.html). The KS distance is established; this package uses it as an explicitly stratified descriptive feature-drift measure, without p-values.
+See [SciPy’s two-sample KS test](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.ks_2samp.html) for the statistic. EmbedRankDrift uses the distance to describe feature drift within strata and does not report p-values.
 
 ## Development
 

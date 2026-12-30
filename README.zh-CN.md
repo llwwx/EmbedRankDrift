@@ -64,7 +64,7 @@ embedrankdrift examples/flagged.json
 
 ## 工作原理
 
-reference 和 current 每行给出 label、acquisition 和等长有限向量 vector。按类别和采集条件分层，比较各维经验分布的 KS 距离。max_ks 在 [0,1] 内，min_count 至少为 2。
+按 `label` 和 `acquisition` 分层。逐维按数值顺序推进两组经验分布函数，处理完同一取值的全部观测后再计算绝对差。差值最大值即双样本 Kolmogorov–Smirnov（KS）距离。每个样本量达标的分层报告各维距离的最大值和平均值。
 
 ## 集成示例
 
@@ -111,7 +111,7 @@ embedrankdrift examples/clean.json --json > report.json
 
 ## 输入与输出
 
-输入为 UTF-8 JSON 对象。各字段的约束见上方工作原理。
+`reference` 和 `current` 均须包含记录。每条记录的 `label`、`acquisition` 为非空字符串，`vector` 为非空有限数值数组，全部记录维度一致。两侧合计最多 20,000 行、2,000,000 个标量。`max_ks` 位于 [0, 1]，整数 `min_count` 取 2 至 20,000，默认 2。
 
 下表列出 [clean.json](examples/clean.json) 和 [flagged.json](examples/flagged.json) 的字段。括号内为集合大小，横线表示该样例未提供此字段。
 
@@ -147,7 +147,11 @@ embedrankdrift [-h] [--version] [--json] input
 
 ## 适用范围与限制
 
-该距离仅描述样本分布差异。
+请对齐嵌入坐标并使用独立样本。任一侧分层缺失、样本量不足，或任一维距离超过 `max_ks`，都会使检查失败。各维边缘分布的距离不能证明联合分布相同。
+
+## 相关接口
+
+统计量说明见 [SciPy 双样本 KS 检验](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.ks_2samp.html)。EmbedRankDrift 用该距离描述各分层内的特征漂移，不报告 p 值。
 
 ## 开发验证
 
