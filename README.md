@@ -64,7 +64,7 @@ embedrankdrift examples/flagged.json
 
 ## How it works
 
-Group rows by `label` and `acquisition`. For each coordinate, advance both empirical CDFs through all tied observations before measuring the absolute gap. Its maximum is the two-sample Kolmogorov–Smirnov (KS) distance. Report the largest and mean coordinate distances per eligible stratum.
+Group rows by `label` and `acquisition`. For each coordinate, advance both empirical CDFs through all tied observations before measuring the absolute gap. Its maximum is the two-sample Kolmogorov–Smirnov (KS) distance. Both KS and mixture total variation use integer counts with a common denominator before rounding. For example, a maximum gap between 3/5 and 4/5 passes `max_ks: 0.2`. Report the largest and mean coordinate distances per eligible stratum.
 
 ## Integration
 

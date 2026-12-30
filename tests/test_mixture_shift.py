@@ -1,7 +1,9 @@
 """Regressions for mixture shift."""
 
 import json
+import math
 import unittest
+from fractions import Fraction
 from pathlib import Path
 
 from embedrankdrift import analyze
@@ -49,3 +51,43 @@ class MixtureShiftTests(unittest.TestCase):
         for bad in [True, 1.01, -0.1]:
             with self.assertRaises(ValueError):
                 analyze(dict(data, max_mixture_tv=bad), ROOT)
+
+    @staticmethod
+    def _rows(values, label="a"):
+        return [{"label": label, "acquisition": "site", "vector": [v]} for v in values]
+
+    def test_tied_cdf_threshold_is_inclusive_in_both_directions(self):
+        left = self._rows([0, 0, 0, 1, 1])
+        right = self._rows([0, 0, 0, 0, 1])
+        for a, b in [(left, right), (right, left), (left * 3, right * 2)]:
+            data = dict(reference=a, current=b[::-1], max_ks=0.2, max_mixture_tv=0)
+            got = analyze(data, ROOT)
+            self.assertTrue(got["ok"])
+            self.assertEqual(got["details"]["strata"][0]["coordinate_ks"], [0.2])
+            self.assertFalse(analyze(dict(data, max_ks=math.nextafter(0.2, 0)), ROOT)["ok"])
+
+    def test_unequal_sample_sizes_against_fraction_oracle(self):
+        for n in range(2, 8):
+            for m in range(2, 8):
+                a = [i % 3 for i in range(n)]
+                b = [i % 2 for i in range(m)]
+                gap = max(
+                    abs(Fraction(sum(x <= v for x in a), n) - Fraction(sum(y <= v for y in b), m))
+                    for v in set(a + b)
+                )
+                data = dict(reference=self._rows(a), current=self._rows(b), max_ks=float(gap))
+                result = analyze(data, ROOT)
+                self.assertEqual(result["details"]["strata"][0]["max_ks"], float(gap))
+                self.assertTrue(result["ok"])
+
+    def test_mixture_and_coordinate_limits_are_independent(self):
+        data = dict(
+            reference=self._rows([0] * 6) + self._rows([0] * 4, "b"),
+            current=self._rows([0] * 8) + self._rows([0] * 2, "b"),
+            max_ks=0,
+            max_mixture_tv=0.2,
+        )
+        result = analyze(data, ROOT)
+        self.assertEqual(result["summary"]["mixture_tv"], 0.2)
+        self.assertTrue(result["ok"])
+        self.assertFalse(analyze(dict(data, max_mixture_tv=math.nextafter(0.2, 0)), ROOT)["ok"])

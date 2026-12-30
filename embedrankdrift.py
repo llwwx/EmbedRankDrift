@@ -109,8 +109,10 @@ def analyze(data, base_dir):
                 i += 1
             while j < len(b) and b[j] <= v:
                 j += 1
-            d = max(d, abs(i / len(a) - j / len(b)))
-        return d
+            # Compare cumulative counts over one common denominator.
+            # Rounding the two fractions separately can push ties over the limit.
+            d = max(d, abs(i * len(b) - j * len(a)))
+        return d / (len(a) * len(b)) if d else 0
 
     aa = parse(a)
     bb = parse(b)
